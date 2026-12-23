@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# Build artifacts (PyInstaller / Nuitka)
+build/
+dist/
+*.build/
+*.dist/
+*.onefile-build/
+*.spec
+
+# Environment & temp
+.env
+*.log
+*.tmp
+
+# Code signing certificates
+*.pfx
+*.p12
