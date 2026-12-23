@@ -30,13 +30,13 @@ jobs:
           pip install -r requirements.txt
           pip install nuitka zstandard ordered-set
 
-      - name: Build EXE with Nuitka
+      - name: Build standalone app with Nuitka
         shell: cmd
         run: |
           set "ENV_FLAG="
           if exist ".env" set "ENV_FLAG=--include-data-files=.env=.env"
           python -m nuitka ^
-            --onefile ^
+            --standalone ^
             --windows-console-mode=disable ^
             --windows-icon-from-ico=bin\prominence_icon.ico ^
             --company-name="Prominence II RU" ^
@@ -53,9 +53,19 @@ jobs:
             --output-filename=Prominence_II_RU_Installer.exe ^
             main.py
 
+      - name: Build installer with Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "installer.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Prominence_II_RU_Installer
-          path: dist/Prominence_II_RU_Installer.exe
+          name: Prominence_II_RU_Installer_Setup
+          path: dist/Prominence_II_RU_Installer_Setup.exe
           if-no-files-found: error
