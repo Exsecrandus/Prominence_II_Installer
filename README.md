@@ -33,5 +33,11 @@ build_exe.bat
 
 Готовый файл создаётся в `dist\Prominence_II_RU_Installer.exe`.
 
+## Подпись кода
+Бесплатная подпись Windows-сборок предоставляется [SignPath.io](https://signpath.io/), сертификат выпущен [SignPath Foundation](https://signpath.org/).
+
+- **Авторы и мейнтейнеры:** [Exsecrandus](https://github.com/Exsecrandus) (сборка, ревью и выпуск релизов).
+- **Политика конфиденциальности:** приложение не собирает и не передаёт персональные данные пользователей.
+
 ## Лицензия
 Проект распространяется под лицензией [MIT](LICENSE).
