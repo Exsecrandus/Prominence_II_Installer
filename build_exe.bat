@@ -4,6 +4,8 @@ setlocal
 
 set "OUT_DIR=dist"
 set "OUT_EXE=%OUT_DIR%\Prominence_II_RU_Installer.exe"
+set "ENV_FLAG="
+if exist ".env" set "ENV_FLAG=--include-data-files=.env=.env"
 
 python -m pip install nuitka zstandard ordered-set
 python -m nuitka ^
@@ -18,7 +20,7 @@ python -m nuitka ^
   --copyright="Prominence II RU" ^
   --enable-plugin=pyside6 ^
   --include-data-dir=bin=bin ^
-  --include-data-files=.env=.env ^
+  %ENV_FLAG% ^
   --assume-yes-for-downloads ^
   --output-dir=%OUT_DIR% ^
   --output-filename=Prominence_II_RU_Installer.exe ^

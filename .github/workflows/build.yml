@@ -1,0 +1,61 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install nuitka zstandard ordered-set
+
+      - name: Build EXE with Nuitka
+        shell: cmd
+        run: |
+          set "ENV_FLAG="
+          if exist ".env" set "ENV_FLAG=--include-data-files=.env=.env"
+          python -m nuitka ^
+            --onefile ^
+            --windows-console-mode=disable ^
+            --windows-icon-from-ico=bin\prominence_icon.ico ^
+            --company-name="Prominence II RU" ^
+            --product-name="Prominence II: Hasturian Era (RU) Installer" ^
+            --file-version=1.0.0.0 ^
+            --product-version=1.0.0.0 ^
+            --file-description="Prominence II: Hasturian Era (RU) Installer" ^
+            --copyright="Prominence II RU" ^
+            --enable-plugin=pyside6 ^
+            --include-data-dir=bin=bin ^
+            %ENV_FLAG% ^
+            --assume-yes-for-downloads ^
+            --output-dir=dist ^
+            --output-filename=Prominence_II_RU_Installer.exe ^
+            main.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Prominence_II_RU_Installer
+          path: dist/Prominence_II_RU_Installer.exe
+          if-no-files-found: error
